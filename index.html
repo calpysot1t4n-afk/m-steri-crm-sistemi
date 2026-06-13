@@ -18,7 +18,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .user-list{width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
 .user-btn{width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .15s,box-shadow .15s}
 .user-btn:hover{border-color:var(--primary);box-shadow:0 0 0 3px rgba(198,40,40,.08)}
-.user-btn.selected{border-color:var(--primary);border-width:1.5px;box-shadow:0 0 0 3px rgba(198,40,40,.1)}
+.user-btn.selected{border-color:var(--primary);border-width:1.5px}
 .user-avatar{width:38px;height:38px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--primary);flex-shrink:0}
 .user-name{font-size:15px;font-weight:500;text-align:left}
 .pin-section{width:100%;max-width:300px}
@@ -27,7 +27,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border2);background:transparent;transition:.15s}
 .pin-dot.filled{background:var(--primary);border-color:var(--primary)}
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pin-key{padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);font-size:20px;font-weight:500;cursor:pointer;text-align:center;transition:background .1s;color:var(--text)}
+.pin-key{padding:16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);font-size:20px;font-weight:500;cursor:pointer;text-align:center;color:var(--text)}
 .pin-key:active{background:#eee}
 .pin-error{color:var(--primary);font-size:13px;text-align:center;margin-top:10px;min-height:20px}
 .back-btn{margin-top:16px;background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;text-decoration:underline;display:block;text-align:center}
@@ -39,17 +39,18 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .brand-sub{font-size:11px;color:var(--text2)}
 .brand-user{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);cursor:pointer;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--border)}
 .brand-user:hover{color:var(--primary);border-color:var(--primary)}
-.nav{display:flex;gap:4px;background:#eee;border-radius:var(--radius);padding:4px;margin-bottom:18px}
-.nav-btn{flex:1;padding:9px 4px;border:none;background:transparent;cursor:pointer;border-radius:6px;font-size:12px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s}
-.nav-btn i{font-size:17px}
+.nav{display:flex;gap:3px;background:#eee;border-radius:var(--radius);padding:4px;margin-bottom:18px}
+.nav-btn{flex:1;padding:8px 2px;border:none;background:transparent;cursor:pointer;border-radius:6px;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .15s}
+.nav-btn i{font-size:16px}
 .nav-btn.active{background:var(--card);color:var(--primary);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 .panel{display:none}
 .panel.active{display:block}
 .section-head{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12px;color:var(--text2);margin-bottom:5px;font-weight:500}
-.field input,.field select{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);outline:none;-webkit-appearance:none}
-.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(198,40,40,.1)}
+.field input,.field select,.field textarea{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);outline:none;-webkit-appearance:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(198,40,40,.1)}
+.field textarea{resize:vertical;min-height:64px;font-size:13px}
 .hacim-wrap{position:relative}
 .hacim-wrap input{padding-right:30px}
 .hacim-tl{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text3);pointer-events:none;font-weight:500}
@@ -64,16 +65,28 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .ip-rate{font-size:32px;font-weight:700;color:var(--primary)}
 .ip-meta{font-size:12px;color:var(--text2);line-height:1.7}
 .ip-hint{font-size:12px;color:var(--text2);margin-top:8px;padding-top:8px;border-top:1px solid var(--border)}
-.calc-btn{width:100%;padding:13px;border:none;border-radius:var(--radius-lg);background:var(--primary);color:#fff;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.calc-btn{width:100%;padding:13px;border:none;border-radius:var(--radius-lg);background:var(--primary);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
 .calc-btn:active{opacity:.85}
 .result-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-top:14px;display:none}
 .result-label{font-size:12px;color:var(--text2);text-align:center}
-.result-rate{font-size:40px;font-weight:700;color:var(--primary);text-align:center;margin:6px 0}
-.result-meta{display:flex;gap:8px;margin-top:10px}
+.result-rate{font-size:40px;font-weight:700;color:var(--primary);text-align:center;margin:6px 0 12px}
+.result-meta{display:flex;gap:8px;margin-bottom:14px}
 .rm-chip{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:7px 6px;font-size:11px;text-align:center;color:var(--text2)}
 .rm-chip b{display:block;font-size:13px;color:var(--text);font-weight:600}
-.save-btn{width:100%;padding:11px;border:none;border-radius:var(--radius);background:var(--success-bg);color:var(--success-text);font-size:14px;font-weight:600;cursor:pointer;margin-top:12px}
-.save-btn:active{opacity:.8}
+.step-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;font-weight:600}
+.step-divider{border:none;border-top:1px dashed var(--border);margin:12px 0}
+.abtn{width:100%;padding:11px;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px}
+.abtn:last-child{margin-bottom:0}
+.abtn-wa{background:#25D366;color:#fff}
+.abtn-wa:active{opacity:.85}
+.abtn-pdf{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+.abtn-pdf:active{background:#eee}
+.abtn-save{background:var(--primary);color:#fff}
+.abtn-save:active{opacity:.85}
+.abtn-save.saved{background:var(--success-bg);color:var(--success-text);cursor:default}
+.search-bar{margin-bottom:12px}
+.search-bar input{width:100%;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);outline:none}
+.search-bar input:focus{border-color:var(--primary)}
 .filter-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .filter-btn{padding:6px 14px;border:1px solid var(--border);border-radius:20px;font-size:13px;background:var(--card);color:var(--text2);cursor:pointer}
 .filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
@@ -87,9 +100,10 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .badge-x{background:var(--danger-bg);color:var(--danger-text)}
 .lc-oran{font-size:20px;font-weight:700;color:var(--primary);margin:4px 0}
 .lc-details{font-size:12px;color:var(--text2);line-height:1.8}
+.lc-note{font-size:12px;color:var(--text2);margin-top:6px;padding:7px 10px;background:var(--bg);border-radius:var(--radius);border-left:3px solid var(--border2)}
 .lc-by{font-size:11px;color:var(--text3);margin-top:5px;display:flex;align-items:center;gap:4px}
-.lc-actions{display:flex;gap:6px;margin-top:10px}
-.lc-actions button{flex:1;padding:8px;font-size:12px;font-weight:500;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);cursor:pointer}
+.lc-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.lc-actions button{flex:1;min-width:52px;padding:8px;font-size:12px;font-weight:500;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);cursor:pointer}
 .lc-actions button:active{background:#f0f0f0}
 .empty{text-align:center;padding:40px 0;color:var(--text3);font-size:14px}
 .empty i{font-size:36px;display:block;margin-bottom:8px}
@@ -106,12 +120,20 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .bar-count{font-size:12px;color:var(--text2);width:20px}
 .avg-row{font-size:13px;color:var(--text2);padding-top:12px;border-top:1px solid var(--border)}
 .avg-row span{font-weight:600;color:var(--text)}
+.monthly-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px}
+.month-bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:8px}
+.month-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.month-bar{width:100%;background:var(--primary);border-radius:3px 3px 0 0;min-height:2px}
+.month-label{font-size:10px;color:var(--text3)}
+.month-val{font-size:10px;color:var(--text2)}
 .temsilci-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)}
 .temsilci-row:last-child{border-bottom:none}
 .tr-left{display:flex;align-items:center;gap:9px}
 .tr-avatar{width:30px;height:30px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--primary)}
 .tr-name{font-size:13px;font-weight:600}
 .tr-counts{font-size:11px;color:var(--text2)}
+.excel-btn{width:100%;padding:11px;border:1px solid var(--border);border-radius:var(--radius);background:var(--card);color:var(--text);font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.excel-btn:active{background:#f0f0f0}
 .toast-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1b5e20;color:#fff;padding:11px 22px;border-radius:var(--radius-lg);font-size:14px;font-weight:500;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
 .toast-bar.show{opacity:1}
 #sozlesmeTarihiGrup{display:none}
@@ -119,7 +141,6 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 </head>
 <body>
 <div class="app">
-
   <div id="loginScreen" class="login-wrap">
     <div class="login-logo"><span>DA</span></div>
     <div class="login-title">Dört As Petrol</div>
@@ -127,22 +148,14 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
     <div class="user-list" id="userList"></div>
     <div class="pin-section" id="pinSection" style="display:none">
       <div class="pin-label" id="pinLabel">PIN kodunuzu girin</div>
-      <div class="pin-dots" id="pinDots">
-        <div class="pin-dot" id="pd0"></div>
-        <div class="pin-dot" id="pd1"></div>
-        <div class="pin-dot" id="pd2"></div>
-        <div class="pin-dot" id="pd3"></div>
+      <div class="pin-dots">
+        <div class="pin-dot" id="pd0"></div><div class="pin-dot" id="pd1"></div>
+        <div class="pin-dot" id="pd2"></div><div class="pin-dot" id="pd3"></div>
       </div>
       <div class="pin-pad">
-        <button class="pin-key" onclick="pinTus('1')">1</button>
-        <button class="pin-key" onclick="pinTus('2')">2</button>
-        <button class="pin-key" onclick="pinTus('3')">3</button>
-        <button class="pin-key" onclick="pinTus('4')">4</button>
-        <button class="pin-key" onclick="pinTus('5')">5</button>
-        <button class="pin-key" onclick="pinTus('6')">6</button>
-        <button class="pin-key" onclick="pinTus('7')">7</button>
-        <button class="pin-key" onclick="pinTus('8')">8</button>
-        <button class="pin-key" onclick="pinTus('9')">9</button>
+        <button class="pin-key" onclick="pinTus('1')">1</button><button class="pin-key" onclick="pinTus('2')">2</button><button class="pin-key" onclick="pinTus('3')">3</button>
+        <button class="pin-key" onclick="pinTus('4')">4</button><button class="pin-key" onclick="pinTus('5')">5</button><button class="pin-key" onclick="pinTus('6')">6</button>
+        <button class="pin-key" onclick="pinTus('7')">7</button><button class="pin-key" onclick="pinTus('8')">8</button><button class="pin-key" onclick="pinTus('9')">9</button>
         <button class="pin-key" onclick="pinTemizle()" style="font-size:13px">Temizle</button>
         <button class="pin-key" onclick="pinTus('0')">0</button>
         <button class="pin-key" onclick="pinSil()" style="font-size:13px">⌫</button>
@@ -151,41 +164,37 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
       <button class="back-btn" onclick="geriDon()">← Kullanıcı seçimine dön</button>
     </div>
   </div>
-
   <div id="mainScreen" style="display:none">
     <div class="brand">
       <div class="brand-dot"><span>DA</span></div>
-      <div class="brand-info">
-        <div class="brand-title">Dört As Petrol</div>
-        <div class="brand-sub">İskonto & CRM</div>
-      </div>
+      <div class="brand-info"><div class="brand-title">Dört As Petrol</div><div class="brand-sub">İskonto & CRM</div></div>
       <button class="brand-user" onclick="cikis()">
         <div id="activeAvatar" style="width:26px;height:26px;border-radius:50%;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--primary)"></div>
         <span id="activeUserName"></span>
         <i class="ti ti-logout" style="font-size:14px"></i>
       </button>
     </div>
-
     <div class="nav">
       <button class="nav-btn active" onclick="goTab('hesapla',this)"><i class="ti ti-calculator"></i>Hesapla</button>
       <button class="nav-btn" onclick="goTab('loglar',this)"><i class="ti ti-users"></i>Müşteriler</button>
       <button class="nav-btn" onclick="goTab('rapor',this)"><i class="ti ti-chart-bar"></i>Rapor</button>
+      <button class="nav-btn" onclick="goTab('excel',this)"><i class="ti ti-table-export"></i>Aktar</button>
     </div>
-
     <div id="p-hesapla" class="panel active">
-      <div class="section-head">Müşteri Bilgileri</div>
+      <div class="section-head">Müşteri bilgileri</div>
       <div class="field"><label>Müşteri adı / ünvanı</label><input id="musteriAdi" type="text" placeholder="Ahmet Yılmaz / ABC Lojistik"></div>
       <div class="row2">
-        <div class="field"><label>Mevcut çalıştığı firma</label><input id="rakipFirma" type="text" placeholder="Opet, BP..."></div>
-        <div class="field"><label>Rakip iskontosu (%)</label><input id="rakipIsk" type="number" step="0.1" placeholder="4.5" oninput="updatePreview()"></div>
+        <div class="field"><label>Mevcut firma</label><input id="rakipFirma" type="text" placeholder="Opet, BP..."></div>
+        <div class="field"><label>Rakip iskonto (%)</label><input id="rakipIsk" type="number" step="0.1" placeholder="4.5" oninput="updatePreview()"></div>
       </div>
       <div class="check-row">
         <input type="checkbox" id="sozlesmeVar" onchange="toggleSoz()">
         <label for="sozlesmeVar">Mevcut sözleşmesi var</label>
       </div>
       <div id="sozlesmeTarihiGrup" class="field"><label>Sözleşme bitiş tarihi</label><input id="sozlesmeBitis" type="date"></div>
+      <div class="field"><label>Not / Ek bilgi</label><textarea id="musteriNot" placeholder="Müşteri hakkında notlarınız..."></textarea></div>
       <hr class="divider">
-      <div class="section-head">Ödeme & Hacim Koşulları</div>
+      <div class="section-head">Ödeme & hacim koşulları</div>
       <div class="field"><label>Ödeme seçeneği</label>
         <select id="odemeSecenegi" onchange="updatePreview()">
           <option value="0">Ay içi alım / ay başı ödeme</option>
@@ -201,16 +210,14 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
             <option value="1">Nakit</option>
           </select>
         </div>
-        <div class="field">
-          <label>Aylık hacim</label>
+        <div class="field"><label>Aylık hacim</label>
           <div class="hacim-wrap">
-            <input id="alimMiktariGoster" type="text" placeholder="350.000" oninput="hacimGir(this)" inputmode="numeric">
+            <input id="alimGoster" type="text" placeholder="350.000" oninput="hacimGir(this)" inputmode="numeric">
             <span class="hacim-tl">TL</span>
           </div>
           <input id="alimMiktari" type="hidden">
         </div>
       </div>
-
       <div class="iskonto-preview" id="iskontoPreview">
         <div class="ip-label">Hak edilen iskonto</div>
         <div class="ip-main">
@@ -219,9 +226,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
         </div>
         <div class="ip-hint" id="ipHint"></div>
       </div>
-
-      <button class="calc-btn" onclick="hesapla()">Hesapla ve kayda hazırla</button>
-
+      <button class="calc-btn" onclick="hesapla()"><i class="ti ti-calculator"></i> Hesapla ve kayda hazırla</button>
       <div id="resultBox" class="result-box">
         <div class="result-label">Onaylanan iskonto oranı</div>
         <div class="result-rate" id="resultRate">%0.0</div>
@@ -230,11 +235,16 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
           <div class="rm-chip"><span>Ödeme</span><b id="rmOdeme">–</b></div>
           <div class="rm-chip"><span>Rakip</span><b id="rmRakip">–</b></div>
         </div>
-        <button class="save-btn" onclick="kaydet()"><i class="ti ti-device-floppy"></i> Müşteri kaydını oluştur</button>
+        <div class="step-label">Teklifi paylaş</div>
+        <button class="abtn abtn-wa" onclick="waGonder()"><i class="ti ti-brand-whatsapp"></i> WhatsApp ile teklif gönder</button>
+        <button class="abtn abtn-pdf" onclick="pdfAl()"><i class="ti ti-printer"></i> A4 çıktı / PDF al</button>
+        <div class="step-divider"></div>
+        <div class="step-label">Kaydı tamamla</div>
+        <button class="abtn abtn-save" id="kaydetBtn" onclick="kaydet()"><i class="ti ti-device-floppy"></i> Müşteri kaydını oluştur</button>
       </div>
     </div>
-
     <div id="p-loglar" class="panel">
+      <div class="search-bar"><input id="aramaInput" type="text" placeholder="Müşteri ara..." oninput="renderLoglar()"></div>
       <div class="filter-row">
         <button class="filter-btn active" onclick="filterLog('Tümü',this)">Tümü</button>
         <button class="filter-btn" onclick="filterLog('Beklemede',this)">Beklemede</button>
@@ -243,9 +253,12 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
       </div>
       <div id="logListesi"></div>
     </div>
-
     <div id="p-rapor" class="panel">
       <div class="stat-grid" id="statGrid"></div>
+      <div class="monthly-wrap">
+        <div class="chart-title">Aylık görüşme sayısı</div>
+        <div class="month-bars" id="monthBars"></div>
+      </div>
       <div class="chart-card">
         <div class="chart-title">Dönüşüm dağılımı</div>
         <div id="barChart"></div>
@@ -256,262 +269,165 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
         <div id="temsilciChart"></div>
       </div>
     </div>
+    <div id="p-excel" class="panel">
+      <div class="section-head">Excel / CSV aktarım</div>
+      <div class="stat-grid" id="excelStats"></div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:16px">Tüm müşteri kayıtlarını bilgisayara indirin.</p>
+      <button class="excel-btn" onclick="excelIndir()"><i class="ti ti-file-spreadsheet"></i> CSV olarak indir (Excel)</button>
+      <button class="excel-btn" onclick="jsonIndir()"><i class="ti ti-file-code"></i> JSON olarak indir</button>
+    </div>
   </div>
 </div>
-
 <div class="toast-bar" id="toast"></div>
-
 <script>
-const KULLANICILAR=[
-  {isim:'Cahit',pin:'2582'},
-  {isim:'Burak',pin:'8895'},
-  {isim:'Hasan',pin:'3546'}
-];
-const MATRIS=[
-  [[0,1.5,2.5],[2.5,3.5,4.5]],
-  [[2.5,3.5,4.5],[5.0,6.0,7.0]],
-  [[3.0,4.0,5.0],[5.0,6.0,7.0]],
-  [[4.5,5.5,6.5],[7.0,8.0,9.0]]
-];
+const KULLANICILAR=[{isim:'Cahit',pin:'2582'},{isim:'Burak',pin:'8895'},{isim:'Hasan',pin:'3546'}];
+const MATRIS=[[[0,1.5,2.5],[2.5,3.5,4.5]],[[2.5,3.5,4.5],[5.0,6.0,7.0]],[[3.0,4.0,5.0],[5.0,6.0,7.0]],[[4.5,5.5,6.5],[7.0,8.0,9.0]]];
 const SECENEKLER=['Ay içi/Ay başı','15 Günde Bir','Peşin','Önden'];
 const TURLER=['Kredi Kartı','Nakit'];
-const BANTLAR=['100K – 250K TL','250K – 500K TL','500K+ TL'];
-const DEPO_KEY='dortas_crm_loglar';
-
-let loglar=JSON.parse(localStorage.getItem(DEPO_KEY)||'[]');
-let sonOran=0,aktifFilter='Tümü',aktifKullanici=null,pinGirilen='',secilenKullanici=null;
-
-function hacimGir(el){
-  let raw=el.value.replace(/\./g,'').replace(/[^0-9]/g,'');
-  let num=parseInt(raw)||0;
-  el.value=num?num.toLocaleString('tr-TR'):'';
-  document.getElementById('alimMiktari').value=num||'';
-  updatePreview();
-}
-
+const BANTLAR=['100K–250K TL','250K–500K TL','500K+ TL'];
+const AYLAR=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+let loglar=JSON.parse(localStorage.getItem('dortas_crm')||'[]');
+let sonOran=0,aktifFilter='Tümü',aktifKullanici=null,pinGirilen='',secilenKullanici=null,kayitOlusturuldu=false;
+function hacimGir(el){let raw=el.value.replace(/\./g,'').replace(/[^0-9]/g,'');let num=parseInt(raw)||0;el.value=num?num.toLocaleString('tr-TR'):'';document.getElementById('alimMiktari').value=num||'';updatePreview();}
 function getHacim(){return parseFloat(document.getElementById('alimMiktari').value)||0;}
-function getMiktarIdx(m){return m>=500000?2:m>=250000?1:0;}
-
+function getMIdx(m){return m>=500000?2:m>=250000?1:0;}
 function updatePreview(){
-  let m=getHacim();
-  let preview=document.getElementById('iskontoPreview');
+  let m=getHacim(),preview=document.getElementById('iskontoPreview');
   if(!m||m<100000){preview.style.display='none';document.getElementById('resultBox').style.display='none';return;}
   let s=parseInt(document.getElementById('odemeSecenegi').value);
   let t=parseInt(document.getElementById('odemeTuru').value);
-  let idx=getMiktarIdx(m);
-  let oran=MATRIS[s][t][idx];
-  sonOran=oran;
-  preview.style.display='block';
+  let idx=getMIdx(m),oran=MATRIS[s][t][idx];
+  sonOran=oran;preview.style.display='block';
   document.getElementById('ipRate').textContent='%'+oran.toFixed(1);
   document.getElementById('ipMeta').innerHTML=TURLER[t]+'<br>'+SECENEKLER[s]+'<br>'+BANTLAR[idx];
-  let rakip=parseFloat(document.getElementById('rakipIsk').value);
-  let hint='';
-  if(!isNaN(rakip)&&rakip>0){
-    let fark=oran-rakip;
-    if(fark>0) hint='Rakipten <strong>%'+Math.abs(fark).toFixed(1)+' daha iyi</strong> teklif';
-    else if(fark<0) hint='Rakip teklifi <strong>%'+Math.abs(fark).toFixed(1)+' daha iyi</strong>';
-    else hint='Rakip teklifi ile <strong>eşit</strong>';
-  }
+  let rakip=parseFloat(document.getElementById('rakipIsk').value),hint='';
+  if(!isNaN(rakip)&&rakip>0){let f=oran-rakip;hint=f>0?'Rakipten <strong>%'+Math.abs(f).toFixed(1)+' daha iyi</strong> teklif':f<0?'Rakip teklifi <strong>%'+Math.abs(f).toFixed(1)+' daha iyi</strong>':'Rakip teklifi ile <strong>eşit</strong>';}
   document.getElementById('ipHint').innerHTML=hint;
 }
-
 function hesapla(){
-  let m=getHacim();
-  if(!m||m<100000){showToast('Minimum 100.000 TL hacim girin.');return;}
+  let m=getHacim();if(!m||m<100000){showToast('Minimum 100.000 TL hacim girin.');return;}
   let s=parseInt(document.getElementById('odemeSecenegi').value);
   let t=parseInt(document.getElementById('odemeTuru').value);
-  let idx=getMiktarIdx(m);
-  sonOran=MATRIS[s][t][idx];
+  let idx=getMIdx(m);sonOran=MATRIS[s][t][idx];
   document.getElementById('resultRate').textContent='%'+sonOran.toFixed(1);
   document.getElementById('rmHacim').textContent=BANTLAR[idx];
   document.getElementById('rmOdeme').textContent=TURLER[t];
   let rakip=document.getElementById('rakipIsk').value;
   document.getElementById('rmRakip').textContent=rakip?'%'+parseFloat(rakip).toFixed(1):'—';
+  kayitOlusturuldu=false;
+  let btn=document.getElementById('kaydetBtn');
+  btn.className='abtn abtn-save';
+  btn.innerHTML='<i class="ti ti-device-floppy"></i> Müşteri kaydını oluştur';
+  btn.disabled=false;
   document.getElementById('resultBox').style.display='block';
 }
-
 function kaydet(){
+  if(kayitOlusturuldu){showToast('Bu kayıt zaten oluşturuldu.');return;}
   let secEl=document.getElementById('odemeSecenegi');
-  let log={
-    id:Date.now(),
-    tarih:new Date().toLocaleDateString('tr-TR'),
+  let now=new Date();
+  let log={id:Date.now(),tarih:now.toLocaleDateString('tr-TR'),ay:now.getMonth(),yil:now.getFullYear(),
     isim:document.getElementById('musteriAdi').value||'İsimsiz Müşteri',
     rakip:document.getElementById('rakipFirma').value||'—',
     rakipIsk:document.getElementById('rakipIsk').value||'—',
+    not:document.getElementById('musteriNot').value||'',
     sozlesme:document.getElementById('sozlesmeVar').checked?'Var ('+document.getElementById('sozlesmeBitis').value+')':'Yok',
-    miktar:document.getElementById('alimMiktariGoster').value,
+    miktar:document.getElementById('alimGoster').value,
     secenek:secEl.options[secEl.selectedIndex].text,
     tur:TURLER[parseInt(document.getElementById('odemeTuru').value)],
-    oran:sonOran,durum:'Beklemede',
-    kaydedenKisi:aktifKullanici.isim
-  };
-  loglar.push(log);
-  localStorage.setItem(DEPO_KEY,JSON.stringify(loglar));
-  showToast('✓ Kayıt oluşturuldu!');
-  document.getElementById('resultBox').style.display='none';
-  document.getElementById('iskontoPreview').style.display='none';
-  ['musteriAdi','rakipFirma','rakipIsk','alimMiktariGoster','alimMiktari'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('sozlesmeVar').checked=false;
-  toggleSoz();
+    oran:sonOran,durum:'Beklemede',kaydedenKisi:aktifKullanici.isim};
+  loglar.push(log);localStorage.setItem('dortas_crm',JSON.stringify(loglar));
+  kayitOlusturuldu=true;
+  let btn=document.getElementById('kaydetBtn');
+  btn.className='abtn abtn-save saved';
+  btn.innerHTML='<i class="ti ti-check"></i> Kayıt oluşturuldu';
+  btn.disabled=true;
+  showToast('Kayıt oluşturuldu!');
+  setTimeout(()=>{
+    document.getElementById('resultBox').style.display='none';
+    document.getElementById('iskontoPreview').style.display='none';
+    ['musteriAdi','rakipFirma','rakipIsk','alimGoster','alimMiktari','musteriNot'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('sozlesmeVar').checked=false;toggleSoz();
+  },1800);
 }
-
+function waGonder(){
+  let isim=document.getElementById('musteriAdi').value||'Sayın Müşterimiz';
+  let miktar=document.getElementById('alimGoster').value||'—';
+  let secEl=document.getElementById('odemeSecenegi');
+  let secenek=secEl.options[secEl.selectedIndex].text;
+  let tur=TURLER[parseInt(document.getElementById('odemeTuru').value)];
+  let metin='*DÖRT AS PETROL İSKONTO TEKLİFİ*%0A%0A*Müşteri:* '+encodeURIComponent(isim)+'%0A*Aylık hacim:* '+encodeURIComponent(miktar)+' TL%0A*Ödeme şartı:* '+encodeURIComponent(secenek)+' ('+encodeURIComponent(tur)+')%0A*Tanımlanan iskonto:* %25'+sonOran.toFixed(1)+'%0A%0A_Vadeli sözleşmelerde teminat alınacaktır. Bu mesaj teklif formudur._';
+  window.open('https://api.whatsapp.com/send?text='+metin,'_blank');
+}
+function pdfAl(){
+  let isim=document.getElementById('musteriAdi').value||'Belirtilmedi';
+  let miktar=document.getElementById('alimGoster').value||'—';
+  let secEl=document.getElementById('odemeSecenegi');
+  let secenek=secEl.options[secEl.selectedIndex].text;
+  let tur=TURLER[parseInt(document.getElementById('odemeTuru').value)];
+  let tarih=new Date().toLocaleDateString('tr-TR');
+  let html='<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Dört As Petrol Teklif</title><style>body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;color:#333;font-size:14px}h2{color:#c62828;border-bottom:3px solid #c62828;padding-bottom:10px;margin-bottom:6px}.sub{font-size:13px;color:#666;margin-bottom:24px}table{width:100%;border-collapse:collapse;margin:20px 0}th,td{border:1px solid #ddd;padding:10px 14px;text-align:left}th{background:#f5f5f5;font-weight:600}.oran{color:#c62828;font-size:20px;font-weight:bold}.notlar{margin-top:20px;font-size:13px;line-height:1.8;background:#fafafa;padding:14px;border-left:3px solid #c62828}.footer{margin-top:40px;font-size:12px;color:#888;border-top:1px solid #ddd;padding-top:14px;text-align:center}@media print{body{margin:20px}}</style></head><body><h2>DÖRT AS PETROL</h2><div class="sub">YAKIT ALIM VE İSKONTO TEKLİF FORMU</div><p><strong>Tarih:</strong> '+tarih+' &nbsp;&nbsp; <strong>Hazırlayan:</strong> '+aktifKullanici.isim+'</p><p><strong>Müşteri / Ünvan:</strong> '+isim+'</p><table><tr><th>Ödeme seçeneği</th><td>'+secenek+'</td></tr><tr><th>Ödeme türü</th><td>'+tur+'</td></tr><tr><th>Aylık alım hacmi</th><td>'+miktar+' TL</td></tr><tr><th>Tanımlanan iskonto oranı</th><td class="oran">%'+sonOran.toFixed(1)+'</td></tr></table><div class="notlar"><strong>Önemli notlar:</strong><br>• Vadeli sözleşmelerde teminat alınacaktır.<br>• Ödeme şartlarına uyulmadığında vade farkı uygulanır.<br>• Yıkama talebi olan müşterilerde iskonto oranından düşüş yapılır.</div><div class="footer">Dört As Petrol – Petrol Ofisi Yetkili Bayisi | Bu form sistem tarafından otomatik üretilmiştir.</div><script>window.onload=()=>{window.print();}<\/script></body></html>';
+  let w=window.open('','_blank');
+  if(w){w.document.write(html);w.document.close();}
+  else showToast('Açılır pencere engellendi.');
+}
 function renderLoglar(){
   let container=document.getElementById('logListesi');
-  let list=aktifFilter==='Tümü'?loglar:loglar.filter(l=>l.durum===aktifFilter);
-  if(!list.length){
-    container.innerHTML='<div class="empty"><i class="ti ti-inbox"></i>Kayıt bulunamadı</div>';return;
-  }
-  container.innerHTML=[...list].reverse().map(l=>`
-    <div class="log-card">
-      <div class="lc-head">
-        <div><div class="lc-name">${l.isim}</div><div class="lc-date">${l.tarih} · ${l.secenek}</div></div>
-        <span class="badge ${l.durum==='Beklemede'?'badge-b':l.durum==='Olumlu'?'badge-o':'badge-x'}">${l.durum}</span>
-      </div>
-      <div class="lc-oran">%${l.oran.toFixed(1)} <span style="font-size:13px;font-weight:400;color:var(--text2)">${l.tur}</span></div>
-      <div class="lc-details">
-        Hacim: <b>${l.miktar} TL</b> &nbsp;·&nbsp; Sözleşme: ${l.sozlesme}<br>
-        Rakip: ${l.rakip} ${l.rakipIsk!=='—'?'(%'+parseFloat(l.rakipIsk).toFixed(1)+')':''}
-      </div>
-      <div class="lc-by"><i class="ti ti-user" style="font-size:12px"></i> ${l.kaydedenKisi} tarafından kaydedildi</div>
-      <div class="lc-actions">
-        <button onclick="guncelle(${l.id},'Olumlu')">✓ Olumlu</button>
-        <button onclick="guncelle(${l.id},'Olumsuz')">✗ Olumsuz</button>
-        <button onclick="sil(${l.id})" style="color:var(--primary)">Sil</button>
-      </div>
-    </div>`).join('');
+  let arama=(document.getElementById('aramaInput').value||'').toLowerCase();
+  let list=loglar.filter(l=>{let dOk=aktifFilter==='Tümü'||l.durum===aktifFilter;let aOk=!arama||l.isim.toLowerCase().includes(arama)||(l.rakip||'').toLowerCase().includes(arama);return dOk&&aOk;});
+  if(!list.length){container.innerHTML='<div class="empty"><i class="ti ti-inbox"></i>Kayıt bulunamadı</div>';return;}
+  container.innerHTML=[...list].reverse().map(l=>`<div class="log-card"><div class="lc-head"><div><div class="lc-name">${l.isim}</div><div class="lc-date">${l.tarih} · ${l.secenek}</div></div><span class="badge ${l.durum==='Beklemede'?'badge-b':l.durum==='Olumlu'?'badge-o':'badge-x'}">${l.durum}</span></div><div class="lc-oran">%${l.oran.toFixed(1)} <span style="font-size:13px;font-weight:400;color:var(--text2)">${l.tur}</span></div><div class="lc-details">Hacim: <b>${l.miktar} TL</b> · Sözleşme: ${l.sozlesme}<br>Rakip: ${l.rakip} ${l.rakipIsk!=='—'?'(%'+parseFloat(l.rakipIsk).toFixed(1)+')':''}</div>${l.not?`<div class="lc-note"><i class="ti ti-note" style="font-size:12px"></i> ${l.not}</div>`:''}<div class="lc-by"><i class="ti ti-user" style="font-size:12px"></i> ${l.kaydedenKisi} tarafından kaydedildi</div><div class="lc-actions"><button onclick="guncelle(${l.id},'Olumlu')"><i class="ti ti-check"></i> Olumlu</button><button onclick="guncelle(${l.id},'Olumsuz')"><i class="ti ti-x"></i> Olumsuz</button><button onclick="waLog(${l.id})"><i class="ti ti-brand-whatsapp"></i> WA</button><button onclick="sil(${l.id})" style="color:var(--primary)"><i class="ti ti-trash"></i></button></div></div>`).join('');
 }
-
-function guncelle(id,d){
-  let l=loglar.find(x=>x.id===id);
-  if(l){l.durum=d;localStorage.setItem(DEPO_KEY,JSON.stringify(loglar));renderLoglar();renderRapor();}
-}
-
-function sil(id){
-  if(!confirm('Bu kayıt silinsin mi?'))return;
-  loglar=loglar.filter(x=>x.id!==id);
-  localStorage.setItem(DEPO_KEY,JSON.stringify(loglar));
-  renderLoglar();renderRapor();
-}
-
-function filterLog(f,btn){
-  aktifFilter=f;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');renderLoglar();
-}
-
+function waLog(id){let l=loglar.find(x=>x.id===id);if(!l)return;let metin='*DÖRT AS PETROL TEKLİF*%0A%0AMüşteri: '+encodeURIComponent(l.isim)+'%0AHacim: '+encodeURIComponent(l.miktar)+' TL%0AŞart: '+encodeURIComponent(l.secenek)+'%0AİSKONTO: %25'+l.oran.toFixed(1);window.open('https://api.whatsapp.com/send?text='+metin,'_blank');}
+function guncelle(id,d){let l=loglar.find(x=>x.id===id);if(l){l.durum=d;localStorage.setItem('dortas_crm',JSON.stringify(loglar));renderLoglar();renderRapor();}}
+function sil(id){if(!confirm('Bu kayıt silinsin mi?'))return;loglar=loglar.filter(x=>x.id!==id);localStorage.setItem('dortas_crm',JSON.stringify(loglar));renderLoglar();renderRapor();}
+function filterLog(f,btn){aktifFilter=f;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderLoglar();}
 function renderRapor(){
   let t=loglar.length,o=loglar.filter(x=>x.durum==='Olumlu').length;
   let k=loglar.filter(x=>x.durum==='Olumsuz').length,b=loglar.filter(x=>x.durum==='Beklemede').length;
   let oran=t>0?Math.round(o/t*100):0;
-  document.getElementById('statGrid').innerHTML=`
-    <div class="stat-c"><div class="sv">${t}</div><div class="sl">Toplam görüşme</div></div>
-    <div class="stat-c"><div class="sv" style="color:#2e7d32">${oran}%</div><div class="sl">Dönüşüm oranı</div></div>
-    <div class="stat-c"><div class="sv" style="color:#2e7d32">${o}</div><div class="sl">Olumlu</div></div>
-    <div class="stat-c"><div class="sv" style="color:#c62828">${k}</div><div class="sl">Olumsuz</div></div>`;
-  let maxV=Math.max(o,k,b,1);
-  let pct=v=>Math.round(v/maxV*100);
-  document.getElementById('barChart').innerHTML=`
-    <div class="bar-row"><div class="bar-label">Olumlu</div><div class="bar-track"><div class="bar-fill" style="width:${pct(o)}%;background:#2e7d32">${o||''}</div></div><div class="bar-count">${o}</div></div>
-    <div class="bar-row"><div class="bar-label">Beklemede</div><div class="bar-track"><div class="bar-fill" style="width:${pct(b)}%;background:#ef6c00">${b||''}</div></div><div class="bar-count">${b}</div></div>
-    <div class="bar-row"><div class="bar-label">Olumsuz</div><div class="bar-track"><div class="bar-fill" style="width:${pct(k)}%;background:#c62828">${k||''}</div></div><div class="bar-count">${k}</div></div>`;
+  document.getElementById('statGrid').innerHTML=`<div class="stat-c"><div class="sv">${t}</div><div class="sl">Toplam görüşme</div></div><div class="stat-c"><div class="sv" style="color:#2e7d32">${oran}%</div><div class="sl">Dönüşüm oranı</div></div><div class="stat-c"><div class="sv" style="color:#2e7d32">${o}</div><div class="sl">Olumlu</div></div><div class="stat-c"><div class="sv" style="color:#c62828">${k}</div><div class="sl">Olumsuz</div></div>`;
+  let sA=new Date().getMonth(),sY=new Date().getFullYear();
+  let ay=Array(6).fill(0);
+  loglar.forEach(l=>{for(let i=0;i<6;i++){let hA=(sA-5+i+12)%12,hY=sY-(sA-5+i<0?1:0);if(l.ay===hA&&l.yil===hY)ay[i]++;}});
+  let mA=Math.max(...ay,1);
+  document.getElementById('monthBars').innerHTML=ay.map((v,i)=>{let aI=(sA-5+i+12)%12;return `<div class="month-col"><div class="month-val">${v||''}</div><div class="month-bar" style="height:${Math.round(v/mA*64)+4}px"></div><div class="month-label">${AYLAR[aI]}</div></div>`;}).join('');
+  let mV=Math.max(o,k,b,1);let pct=v=>Math.round(v/mV*100);
+  document.getElementById('barChart').innerHTML=`<div class="bar-row"><div class="bar-label">Olumlu</div><div class="bar-track"><div class="bar-fill" style="width:${pct(o)}%;background:#2e7d32">${o||''}</div></div><div class="bar-count">${o}</div></div><div class="bar-row"><div class="bar-label">Beklemede</div><div class="bar-track"><div class="bar-fill" style="width:${pct(b)}%;background:#ef6c00">${b||''}</div></div><div class="bar-count">${b}</div></div><div class="bar-row"><div class="bar-label">Olumsuz</div><div class="bar-track"><div class="bar-fill" style="width:${pct(k)}%;background:#c62828">${k||''}</div></div><div class="bar-count">${k}</div></div>`;
   let avg=t?loglar.reduce((a,l)=>a+l.oran,0)/t:0;
-  document.getElementById('avgRow').innerHTML=t?`Ortalama verilen iskonto: <span>%${avg.toFixed(2)}</span>`:'Henüz veri yok.';
-  document.getElementById('temsilciChart').innerHTML=KULLANICILAR.map(k=>{
-    let kl=loglar.filter(l=>l.kaydedenKisi===k.isim);
-    let ko=kl.filter(l=>l.durum==='Olumlu').length;
-    return `<div class="temsilci-row">
-      <div class="tr-left">
-        <div class="tr-avatar">${k.isim.substring(0,2).toUpperCase()}</div>
-        <div><div class="tr-name">${k.isim}</div><div class="tr-counts">${kl.length} görüşme · ${ko} olumlu</div></div>
-      </div>
-      <span style="font-size:14px;font-weight:700;color:var(--primary)">${kl.length?Math.round(ko/kl.length*100):0}%</span>
-    </div>`;}).join('');
+  document.getElementById('avgRow').innerHTML=t?`Ortalama iskonto: <span>%${avg.toFixed(2)}</span>`:'Henüz veri yok.';
+  document.getElementById('temsilciChart').innerHTML=KULLANICILAR.map(k=>{let kl=loglar.filter(l=>l.kaydedenKisi===k.isim),ko=kl.filter(l=>l.durum==='Olumlu').length;return `<div class="temsilci-row"><div class="tr-left"><div class="tr-avatar">${k.isim.substring(0,2).toUpperCase()}</div><div><div class="tr-name">${k.isim}</div><div class="tr-counts">${kl.length} görüşme · ${ko} olumlu</div></div></div><span style="font-size:14px;font-weight:700;color:var(--primary)">${kl.length?Math.round(ko/kl.length*100):0}%</span></div>`;}).join('');
+  document.getElementById('excelStats').innerHTML=`<div class="stat-c"><div class="sv">${t}</div><div class="sl">Toplam kayıt</div></div><div class="stat-c"><div class="sv" style="color:#2e7d32">${o}</div><div class="sl">Olumlu</div></div>`;
 }
-
-function goTab(id,btn){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('p-'+id).classList.add('active');
-  btn.classList.add('active');
-  if(id==='loglar')renderLoglar();
-  if(id==='rapor')renderRapor();
+function excelIndir(){
+  if(!loglar.length){showToast('Henüz kayıt yok.');return;}
+  let b=['Tarih','Müşteri','Rakip','Rakip İsk.','Hacim','Ödeme Şartı','Ödeme Türü','İskonto %','Durum','Kaydeden','Not','Sözleşme'];
+  let s=loglar.map(l=>[l.tarih,l.isim,l.rakip,l.rakipIsk,l.miktar+' TL',l.secenek,l.tur,'%'+l.oran.toFixed(1),l.durum,l.kaydedenKisi,l.not,l.sozlesme]);
+  let csv=[b,...s].map(r=>r.map(c=>'"'+(c||'').toString().replace(/"/g,'""')+'"').join(',')).join('\n');
+  let blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='dortas-crm.csv';a.click();URL.revokeObjectURL(url);
+  showToast('CSV indirildi!');
 }
-
-function toggleSoz(){
-  document.getElementById('sozlesmeTarihiGrup').style.display=
-    document.getElementById('sozlesmeVar').checked?'block':'none';
+function jsonIndir(){
+  if(!loglar.length){showToast('Henüz kayıt yok.');return;}
+  let blob=new Blob([JSON.stringify(loglar,null,2)],{type:'application/json'});
+  let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='dortas-crm.json';a.click();URL.revokeObjectURL(url);
+  showToast('JSON indirildi!');
 }
-
-function showToast(msg){
-  let t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2500);
-}
-
-function initLogin(){
-  let ul=document.getElementById('userList');
-  ul.innerHTML=KULLANICILAR.map((k,i)=>`
-    <button class="user-btn" id="ubtn-${i}" onclick="kullaniciSec(${i})">
-      <div class="user-avatar">${k.isim.substring(0,2).toUpperCase()}</div>
-      <div class="user-name">${k.isim}</div>
-    </button>`).join('');
-}
-
-function kullaniciSec(idx){
-  secilenKullanici=KULLANICILAR[idx];
-  document.querySelectorAll('.user-btn').forEach(b=>b.classList.remove('selected'));
-  document.getElementById('ubtn-'+idx).classList.add('selected');
-  pinGirilen='';updatePinDots();
-  document.getElementById('pinError').textContent='';
-  document.getElementById('pinLabel').textContent=secilenKullanici.isim+' — PIN girin';
-  document.getElementById('userList').style.display='none';
-  document.getElementById('pinSection').style.display='block';
-}
-
-function geriDon(){
-  document.getElementById('pinSection').style.display='none';
-  document.getElementById('userList').style.display='flex';
-  pinGirilen='';updatePinDots();
-}
-
-function pinTus(d){
-  if(pinGirilen.length>=4)return;
-  pinGirilen+=d;updatePinDots();
-  if(pinGirilen.length===4)setTimeout(pinKontrol,180);
-}
-
+function goTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('p-'+id).classList.add('active');btn.classList.add('active');if(id==='loglar')renderLoglar();if(id==='rapor'||id==='excel')renderRapor();}
+function toggleSoz(){document.getElementById('sozlesmeTarihiGrup').style.display=document.getElementById('sozlesmeVar').checked?'block':'none';}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function initLogin(){document.getElementById('userList').innerHTML=KULLANICILAR.map((k,i)=>`<button class="user-btn" id="ubtn-${i}" onclick="kullaniciSec(${i})"><div class="user-avatar">${k.isim.substring(0,2).toUpperCase()}</div><div class="user-name">${k.isim}</div></button>`).join('');}
+function kullaniciSec(idx){secilenKullanici=KULLANICILAR[idx];document.querySelectorAll('.user-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('ubtn-'+idx).classList.add('selected');pinGirilen='';updatePinDots();document.getElementById('pinError').textContent='';document.getElementById('pinLabel').textContent=secilenKullanici.isim+' — PIN girin';document.getElementById('userList').style.display='none';document.getElementById('pinSection').style.display='block';}
+function geriDon(){document.getElementById('pinSection').style.display='none';document.getElementById('userList').style.display='flex';pinGirilen='';updatePinDots();}
+function pinTus(d){if(pinGirilen.length>=4)return;pinGirilen+=d;updatePinDots();if(pinGirilen.length===4)setTimeout(pinKontrol,180);}
 function pinSil(){pinGirilen=pinGirilen.slice(0,-1);updatePinDots();}
 function pinTemizle(){pinGirilen='';updatePinDots();}
-
-function updatePinDots(){
-  for(let i=0;i<4;i++)
-    document.getElementById('pd'+i).classList.toggle('filled',i<pinGirilen.length);
-}
-
+function updatePinDots(){for(let i=0;i<4;i++)document.getElementById('pd'+i).classList.toggle('filled',i<pinGirilen.length);}
 function pinKontrol(){
-  if(pinGirilen===secilenKullanici.pin){
-    aktifKullanici=secilenKullanici;
-    document.getElementById('loginScreen').style.display='none';
-    document.getElementById('mainScreen').style.display='block';
-    document.getElementById('activeUserName').textContent=aktifKullanici.isim;
-    document.getElementById('activeAvatar').textContent=aktifKullanici.isim.substring(0,2).toUpperCase();
-    updatePreview();renderLoglar();renderRapor();
-  } else {
-    document.getElementById('pinError').textContent='Hatalı PIN, tekrar deneyin.';
-    pinGirilen='';updatePinDots();
-    setTimeout(()=>document.getElementById('pinError').textContent='',2200);
-  }
+  if(pinGirilen===secilenKullanici.pin){aktifKullanici=secilenKullanici;document.getElementById('loginScreen').style.display='none';document.getElementById('mainScreen').style.display='block';document.getElementById('activeUserName').textContent=aktifKullanici.isim;document.getElementById('activeAvatar').textContent=aktifKullanici.isim.substring(0,2).toUpperCase();updatePreview();renderLoglar();renderRapor();}
+  else{document.getElementById('pinError').textContent='Hatalı PIN, tekrar deneyin.';pinGirilen='';updatePinDots();setTimeout(()=>document.getElementById('pinError').textContent='',2200);}
 }
-
-function cikis(){
-  aktifKullanici=null;secilenKullanici=null;pinGirilen='';updatePinDots();
-  document.getElementById('mainScreen').style.display='none';
-  document.getElementById('loginScreen').style.display='flex';
-  document.getElementById('pinSection').style.display='none';
-  document.getElementById('userList').style.display='flex';
-  document.querySelectorAll('.user-btn').forEach(b=>b.classList.remove('selected'));
-}
-
+function cikis(){aktifKullanici=null;secilenKullanici=null;pinGirilen='';updatePinDots();document.getElementById('mainScreen').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('pinSection').style.display='none';document.getElementById('userList').style.display='flex';document.querySelectorAll('.user-btn').forEach(b=>b.classList.remove('selected'));}
 initLogin();
 </script>
 </body>
